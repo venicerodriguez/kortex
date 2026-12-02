@@ -315,7 +315,7 @@ function weeks() {
     for (var i = 0; i < ls.length; i++) if (ls[i].getAttribute('data-kxwl') !== n0) return;
     if (box.querySelectorAll('*').length > 60) return;
     [].forEach.call(box.children, function (c) { if (c !== l && !c.contains(l)) c.style.display = 'none' });
-    box.setAttribute('aria-disabled', 'true'); box.style.opacity = '.6';
+    box.setAttribute('aria-disabled', 'true');
   });
   if (GAME) {
     [].forEach.call(D.querySelectorAll('button,a,[role=button]'), function (b) {
@@ -506,7 +506,7 @@ var tk = 0, tki = setInterval(function () {
 }, 50);
 function tools() {
   [].forEach.call(D.querySelectorAll('button,a,[role=button],[data-kx]'), function (b) {
-    if (b.__kxt || !(toolish(b) || fileish(b))) return; b.__kxt = 1; b.setAttribute('aria-disabled', 'true'); b.style.opacity = '.55'; b.setAttribute('data-kxlk', '1');
+    if (b.__kxt || !(toolish(b) || fileish(b))) return; b.__kxt = 1; b.setAttribute('aria-disabled', 'true');  b.setAttribute('data-kxlk', '1');
     if ((b.textContent || '').indexOf(LK) < 0 && !(inputish(b) && onesign(b)) && !b.querySelector('.kxt-l')) b.__kxtn = b.insertBefore(D.createTextNode('🔒 '), b.firstChild);
   });
   lockseen();
