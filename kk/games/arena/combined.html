@@ -600,7 +600,7 @@ var LVN = { kk: 'Kindergarten', k1: 'Grade 1', k2: 'Grade 2', k3: 'Grade 3', k4:
 function kw(f, e) { return '<b class="kxp-t kxp-fil">' + f + '</b><b class="kxp-t kxp-en">' + e + '</b>' }
 function tw(f, e) { return '<span class="kxp-fil">' + f + '</span><span class="kxp-en">' + e + '</span>' }
 function keys() {
-  var w = D.querySelector('#signin .si-w'); if (!w || !w.querySelector('.si-doors') || w.querySelector('.kxp-keys')) return;
+  var w = D.querySelector('#signin .si-w'); if (!w || !w.querySelector('.si-doors,#siP') || w.querySelector('.kxp-keys')) return;
   css(); var d = D.createElement('div'); d.className = 'kxp-keys';
   d.innerHTML = '<a class="kxp-lv" href="' + UP + 'levels.html?play=1&amp;door=1"><img class="kxp-ic" src="' + IMG.lv + '" alt="">' + kw('Antas ng Baitang', 'Grade Level') + '</a>' +
                 '<a class="kxp-faq" href="' + UP + 'faq.html"><img class="kxp-ic" src="' + IMG.faq + '" alt="">' + kw('Mga Tanong at Kalinawan', 'FAQs') + '</a>' +
@@ -2726,29 +2726,10 @@ function attApply(day){var T=null;try{if(typeof S!=="undefined"&&S&&Array.isArra
  if(ch){try{if(S&&S.pools)S.pools={}}catch(e){}try{if(typeof sv==="function")sv();else if(typeof save==="function")save()}catch(e){}try{if(typeof render==="function")render();else if(typeof show==="function")show()}catch(e){}}}
  
 function kxCov(){try{var fe=window.frameElement;if(!fe)return 0;var pd=fe.ownerDocument,pw=pd.defaultView,t=fe.getBoundingClientRect().top,b=t;["kxnav","bar"].forEach(function(id){var e=pd.getElementById(id);if(!e||!e.getClientRects().length)return;var q=pw.getComputedStyle(e);if(q.position!=="fixed"||q.display==="none"||q.visibility==="hidden")return;var r=e.getBoundingClientRect();if(r.top<=t+120&&r.bottom>b)b=r.bottom});return Math.max(0,Math.round(b-t))}catch(e){return 0}}
-var ATTDONE=0;var ATTS=["P","L","A","E"],ATTW={P:"Present",L:"Late",A:"Absent",E:"Excused"},ATTC={P:"",L:"lt",A:"ab",E:"ex"};
-function attFirst(){if(!C.att||ATTDONE||document.getElementById("kxatt")||sessL())return;if(C.attWhen){var w=document.querySelector(C.attWhen);if(!w||!w.getClientRects().length)return}ATTDONE=1;var N=attNames();if(!N.length)return;var all=attGet(),t=ymdT(),old=all[t]||{},cen=window.KXATT?KXATT.day(t):{};
- 
-
- if(N.some(function(x){return!!(x.id&&cen[x.id])||(x.name in old)})){
-  var rd={};N.forEach(function(x){var e=x.id&&cen[x.id],s=e?e.s:((x.name in old)?(old[x.name]===0?"A":"P"):"P");rd[x.name]=(s==="A"||s==="E")?0:1});
-  attApply(rd);showRules();return}
-  
- var st=N.map(function(x){var e=x.id&&cen[x.id];return e?e.s:(old[x.name]===0?"A":"P")});
- var o=document.createElement("div");o.id="kxatt";o.setAttribute("data-kxskip","1");o.setAttribute("role","dialog");o.setAttribute("aria-label","Attendance");
- var d=new Date(),here=function(){return st.filter(function(s){return s==="P"||s==="L"}).length};
- o.innerHTML='<div class="kxa-c"><div class="kxa-h"><b>📋 '+(function(){var m="";try{m=(window.KXMED&&KXMED.get())||""}catch(x){}return m==="fil"?"Attendance Muna":m==="en"?"Attendance First":"Attendance First <i>Attendance Muna</i>"})()+'</b><span>'+MON[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()+' · '+esc(C.name)+'</span></div><div class="kxa-g">'
-  +N.map(function(x,i){return'<button type="button" data-i="'+i+'" class="'+ATTC[st[i]]+'"><span>'+esc(x.emoji||"⭐")+'</span><b>'+esc(x.name)+'</b><i>'+ATTW[st[i]]+'</i></button>'}).join("")
-  +'</div><div class="kxa-f"><span id="kxaN"></span><button type="button" class="kxa-all">✅ All Present</button><button type="button" class="kxa-go">▶ Start</button></div></div>';
- document.body.appendChild(o);try{if(window.KXONE){var _m="";try{_m=(window.KXMED&&KXMED.get())||""}catch(x){}KXONE.flash(_m==="en"?"Tap a name to change it: Present → Late → Absent → Excused. Only learners who are here get a turn today.":"Pindutin ang pangalan para palitan: Narito → Huli → Liban → May Dahilan. Ang mga narito lamang ang may turno ngayon.")}}catch(e){}try{var cv=kxCov();if(cv>0){o.style.paddingTop=(12+cv)+"px";var cc=o.querySelector(".kxa-c");if(cc)cc.style.maxHeight="calc(100vh - "+(24+cv)+"px)"}}catch(e){}var cnt=function(){o.querySelector("#kxaN").textContent=here()+" sa "+N.length+" ang narito · "+here()+" of "+N.length+" here"};cnt();
- var paint=function(b,i){b.className=ATTC[st[i]];b.querySelector("i").textContent=ATTW[st[i]]};
- o.querySelectorAll(".kxa-g button").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-i");st[i]=ATTS[(ATTS.indexOf(st[i])+1)%4];paint(b,i);cnt()}});
- o.querySelector(".kxa-all").onclick=function(){o.querySelectorAll(".kxa-g button").forEach(function(b){var i=+b.getAttribute("data-i");st[i]="P";paint(b,i)});cnt()};
- o.querySelector(".kxa-go").onclick=function(){var map={},day={};N.forEach(function(x,i){day[x.name]=(st[i]==="A"||st[i]==="E")?0:1;if(x.id)map[x.id]=st[i]});
-  if(window.KXATT&&Object.keys(map).length)KXATT.setMany(t,map,C.g||"game");
-   
-  all=attGet();var keep=all[t]||{};Object.keys(day).forEach(function(k){keep[k]=day[k]});all[t]=keep;var ks=Object.keys(all).sort();while(ks.length>400)delete all[ks.shift()];try{localStorage.setItem("KORTEX_ATTX",JSON.stringify(all))}catch(e){}
-  o.remove();attApply(day);showRules()}}
+var ATTDONE=0;
+function attFirst(){if(!C.att||ATTDONE||sessL())return;if(C.attWhen){var w=document.querySelector(C.attWhen);if(!w||!w.getClientRects().length)return}ATTDONE=1;var N=attNames();if(!N.length)return;var t=ymdT(),old=attGet()[t]||{},cen=window.KXATT?KXATT.day(t):{},rd={};
+ N.forEach(function(x){var e=x.id&&cen[x.id],s=e?e.s:((x.name in old)?(old[x.name]===0?"A":"P"):"P");rd[x.name]=(s==="A"||s==="E")?0:1});
+ attApply(rd);showRules()}
  
 function showRules(){var R=C.rules;if(!R||document.getElementById("kxrules")||(C.ll==="block"&&sessL()))return;if(window.KXRULES&&KXRULES.play){return}var o=document.createElement("div");o.id="kxrules";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
  var li=["Only learners marked <b>here</b> get a turn.","KORTEX picks the learner <b>at random</b>, and the <b>name shows first</b>.",R.t?"The question is read aloud in English when narration is on. <b>The timer starts only after the reading.</b>":"The question is read aloud in English when narration is on.","<b>One answer per turn.</b> Classmates stay quiet: no hints, no help.","<b>The teacher’s mark is final.</b> The score goes to the learner who was picked and saves by itself."];
