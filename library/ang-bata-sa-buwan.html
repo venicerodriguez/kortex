@@ -608,7 +608,7 @@ var LVN = { kk: 'Kindergarten', k1: 'Grade 1', k2: 'Grade 2', k3: 'Grade 3', k4:
 function kw(f, e) { return '<b class="kxp-t kxp-fil">' + f + '</b><b class="kxp-t kxp-en">' + e + '</b>' }
 function tw(f, e) { return '<span class="kxp-fil">' + f + '</span><span class="kxp-en">' + e + '</span>' }
 function keys() {
-  var w = D.querySelector('#signin .si-w'); if (!w || !w.querySelector('.si-doors') || w.querySelector('.kxp-keys')) return;
+  var w = D.querySelector('#signin .si-w'); if (!w || !w.querySelector('.si-doors,#siP') || w.querySelector('.kxp-keys')) return;
   css(); var d = D.createElement('div'); d.className = 'kxp-keys';
   d.innerHTML = '<a class="kxp-lv" href="' + UP + 'levels.html?play=1&amp;door=1"><img class="kxp-ic" src="' + IMG.lv + '" alt="">' + kw('Antas ng Baitang', 'Grade Level') + '</a>' +
                 '<a class="kxp-faq" href="' + UP + 'faq.html"><img class="kxp-ic" src="' + IMG.faq + '" alt="">' + kw('Mga Tanong at Kalinawan', 'FAQs') + '</a>' +

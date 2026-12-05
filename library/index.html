@@ -601,7 +601,7 @@ var LVN = { kk: 'Kindergarten', k1: 'Grade 1', k2: 'Grade 2', k3: 'Grade 3', k4:
 function kw(f, e) { return '<b class="kxp-t kxp-fil">' + f + '</b><b class="kxp-t kxp-en">' + e + '</b>' }
 function tw(f, e) { return '<span class="kxp-fil">' + f + '</span><span class="kxp-en">' + e + '</span>' }
 function keys() {
-  var w = D.querySelector('#signin .si-w'); if (!w || !w.querySelector('.si-doors') || w.querySelector('.kxp-keys')) return;
+  var w = D.querySelector('#signin .si-w'); if (!w || !w.querySelector('.si-doors,#siP') || w.querySelector('.kxp-keys')) return;
   css(); var d = D.createElement('div'); d.className = 'kxp-keys';
   d.innerHTML = '<a class="kxp-lv" href="' + UP + 'levels.html?play=1&amp;door=1"><img class="kxp-ic" src="' + IMG.lv + '" alt="">' + kw('Antas ng Baitang', 'Grade Level') + '</a>' +
                 '<a class="kxp-faq" href="' + UP + 'faq.html"><img class="kxp-ic" src="' + IMG.faq + '" alt="">' + kw('Mga Tanong at Kalinawan', 'FAQs') + '</a>' +
@@ -852,7 +852,7 @@ function home(){kxWear(KXT0);document.title=D.title;let h=topbar(D.title)+'<head
   +'<footer>'+E(D.foot)+'</footer></div>';
  $("app").innerHTML=h;wire(()=>{if(INKX)kortex();else history.back()});lpAbout();scrollTo(0,0);fitIdx();setTimeout(fitIdx,450);setTimeout(fitIdx,1400)}
  
-function card(s){const subs=String(s.sub||"").split(" · ").filter(Boolean);return'<div class="st" style="--a:'+E(s.acc||"#1f4fe0")+'"><a class="stp" href="'+E(kxOwnHref(s))+'" aria-label="'+E(s.title)+'"><img alt="" loading="lazy" src="'+im(s.thumb)+'"></a><span class="t"><b>'+E(s.title)+'</b>'+subs.map(x=>'<i class="sub">'+E(x)+'</i>').join("")+(s.badge?'<span class="aw">🏅 '+E(s.badge)+'</span>':'')+'<span class="go2"><a class="gw" href="'+E(kxOwnHref(s,"watch"))+'">▷ Panoorin <i>Watch</i></a><a class="gr" href="'+E(kxOwnHref(s,"read"))+'">📖 Basahin <i>Read</i></a></span></span></div>'}
+function card(s){const subs=String(s.sub||"").split(" · ").filter(Boolean);return'<div class="st" style="--a:'+E(s.acc||"#1f4fe0")+'"><a class="stp" href="'+E(kxOwnHref(s))+'" aria-label="'+E(s.title)+'"><img alt="" loading="lazy" src="'+im(s.thumb)+'"></a><span class="t"><b data-kxmkeep="1">'+E(s.title)+'</b>'+subs.map(x=>'<i class="sub" data-kxmkeep="1">'+E(x)+'</i>').join("")+(s.badge?'<span class="aw">🏅 '+E(s.badge)+'</span>':'')+'<span class="go2"><a class="gw" href="'+E(kxOwnHref(s,"watch"))+'">▷ Panoorin <i>Watch</i></a><a class="gr" href="'+E(kxOwnHref(s,"read"))+'">📖 Basahin <i>Read</i></a></span></span></div>'}
 function collBody(c){return'<h2 class="cth">About the Collection <i>Tungkol sa Koleksiyon</i></h2><div class="abx2"><img class="alg" alt="" src="'+im(c.cover)+'"><div><p class="ntx">'+B(c.blurb_en)+'</p><p class="ntx fil">'+B(c.blurb_fil)+'</p></div></div>'
   +'<h2 class="cth">The Collection <i>Ang Koleksiyon</i></h2>'+(c.stories.length?'<div class="grid">'+c.stories.map(card).join("")+'</div>':kxEmpty(c))+kxDoor(c)}
 function libBody(){return'<h2 class="cth">About the Library <i>Tungkol sa Aklatan</i></h2><div class="abx2">'+(D.logo?'<img class="alg rd" alt="" src="'+im(D.logo)+'">':'')+'<div><p class="ntx">'+B(D.intro_en)+'</p><p class="ntx fil">'+B(D.intro_fil)+'</p></div></div>'
