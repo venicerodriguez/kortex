@@ -328,6 +328,7 @@ var LOCKT = {tWs: 1, tPx: 1, tQa2: 1, tPc: 1, tCq: 1, tPt: 1, tJy: 1, tGoal: 1, 
              tQR: 1,
              msnWs: 1, msnAs: 1, ftCQ: 1, cSY: 1};
 var SHEETX = /Worksheets|Answer Sheets|Snap & Score|Question Nebula|Print Center|Calibrated Quiz Questions|Class Points|My (?:Grade \d+|Kinder\w*) Journey|Learner Goals|Leaderboard and Rewards|Signature Pad|E-Class Record|Records Bay|Summit Ledger|Form Foundry|Portfolio Pack|School and Teacher Profile|Vector State|School Year and Calendar|Entangled Pairs|Masterlist|Avatars|Subjects and Terms|Orbit Clock|Class Program|Spectrum Render|Customize Banner|Teacher Greeting|Teleport Drive|Backup and Restore|Event Horizon|Recycle Bin|Technical Certification|Class Link|Share KORTEX|^\s*\uD83D\uDCC5\s*SY\s*20/i;
+W.KXPLAYLK = function (t) { return SHEETX.test(String(t || '').replace(/\s+/g, ' ')) };
 function sheets() {
   var o = D.getElementById('ov'); if (!o || !o.firstChild) return;
   var h = o.querySelector('h3'); if (!h) return;
@@ -423,7 +424,7 @@ D.addEventListener('click', function () { setTimeout(function () { try { locksee
 W.addEventListener('resize', function () { setTimeout(function () { try { lockseen() } catch (e) {} }, 300) });
 D.addEventListener('click', function (e) {
   var b = e.target && e.target.closest && e.target.closest('button,a,[role=button],[data-kx]');
-  if (b && !toolish(b) && fileish(b)) return block(e, FNOTE);
+  if (b && !b.__kxt && !toolish(b) && fileish(b)) return block(e, FNOTE);
 }, true);
 function toolish(b) {
   if (!b || !b.closest) return false;
