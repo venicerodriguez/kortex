@@ -4737,13 +4737,6 @@ if(D.body)go();else D.addEventListener("DOMContentLoaded",go)})();</script><scri
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function hub(){return !!(D.getElementById("signin")||D.getElementById("grid"))}
 
-var Q=[],OPEN=false;
-function key(){try{var s=JSON.parse(ls("KORTEX_SESS")||"null");return s&&s.iso?(s.role||"")+"|"+s.iso:""}catch(e){return ""}}
-function run(){var q=Q.splice(0);q.forEach(function(f){try{f()}catch(e){}})}
-W.kxMacroThen=function(f){if(f)Q.push(f);if(OPEN)return true;var k=key();
- if(!k||ls("KORTEX_QA_MACRO")==="skip"||ls("KX_MACRO_AT")===k||!(W.KXRULES&&W.KXRULES.macro)){run();return false}
- ls("KX_MACRO_AT",k);OPEN=true;setTimeout(function(){try{W.KXRULES.macro(function(){OPEN=false;run()})}catch(e){OPEN=false;run()}},80);return true};
-W.kxMacroWait=function(f){if(OPEN){Q.push(f);return true}return false};
 
 W.kxOpenVMV=function(){var ov=D.getElementById("ov");if(!ov)return;
  ov.innerHTML='<div class="sheet"><div class="card kxvmvS"><div class="kxvmvB"><button class="btn" id="kxvmvX" type="button" data-kxskip="1">‹ Back</button></div><h3 class="kxvmvH">Vision, Mission and Core Values</h3><div id="kxvmvF"></div></div></div>';
