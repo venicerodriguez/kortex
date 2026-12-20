@@ -236,6 +236,7 @@ function wrapKXD() {
 if (!wrapKXD()) { var n = 0, iv = setInterval(function () { if (wrapKXD() || ++n > 200) clearInterval(iv) }, 50) }
 var WNOTE = 'Only Week 1 of every subject in each term is open in the Play app. This is in the full KORTEX.';
 function wnote() { var keep = NOTE; NOTE = WNOTE; last = 0; note(); NOTE = keep }
+W.KXPLAYNOTE = function (t) { var keep = NOTE; NOTE = String(t || NOTE); last = 0; note(); NOTE = keep };
 function locked(el) {
   if (!el || el.nodeType !== 1) return false;
   var x = el.tagName === 'OPTION' ? el.text : (el.textContent || '');
