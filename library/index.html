@@ -244,7 +244,7 @@ function wrapKXD() {
   K.__play = true; return true;
 }
 if (!wrapKXD()) { var n = 0, iv = setInterval(function () { if (wrapKXD() || ++n > 200) clearInterval(iv) }, 50) }
-var WNOTE = 'Only Week 1 of every subject in each term is open in the Play app. This is in the full KORTEX.';
+var WNOTE = 'In the Play app only the games (Week 1) are open. This is in the full KORTEX.';
 function wnote() { var keep = NOTE; NOTE = WNOTE; last = 0; note(); NOTE = keep }
 W.KXPLAYNOTE = function (t) { var keep = NOTE; NOTE = String(t || NOTE); last = 0; note(); NOTE = keep };
 function locked(el) {
@@ -486,7 +486,7 @@ function paint(root) {
   lmcss();
   L.forEach(function (t) {
     var p = t.parentNode; if (!p || p.nodeType !== 1 || LMSKIP.test(p.nodeName)) return;
-    if (p.closest && p.closest('.kxlm,#kxPlayNote,svg,[contenteditable=""],[contenteditable=true],#kxstar .ms-p')) return;
+    if (p.closest && p.closest('.kxlm,#kxPlayNote,svg,[contenteditable=""],[contenteditable=true]')) return;
     var s = t.nodeValue, f = D.createDocumentFragment(), i = 0, m, re = /\uD83D\uDD12\u2060?[ \u00a0]?/g;
     while ((m = re.exec(s))) {
       if (m.index > i) f.appendChild(D.createTextNode(s.slice(i, m.index)));
@@ -648,17 +648,17 @@ function sug() {
   css(); var o = D.getElementById('kxpSheet'); if (o) o.remove();
   var lv = LVN[String(W.__KXLV || '')] || 'KORTEX';
   o = D.createElement('div'); o.id = 'kxpSheet'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'kxpSugH'); own(o);
-  o.innerHTML = '<div class="kxp-c"><button type="button" class="kxp-bk">‹ Back</button><h3 id="kxpSugH" class="kxp-h"><img class="kxp-ic" src="' + IMG.sug + '" alt=""><span>Suggestion</span></h3>' +
+  o.innerHTML = '<div class="kxp-c"><button type="button" class="kxp-bk">' + kkey('back', 'Back') + '</button><h3 id="kxpSugH" class="kxp-h"><img class="kxp-ic" src="' + IMG.sug + '" alt=""><span>Suggestion</span></h3>' +
     '<textarea id="kxpSugT" rows="5" maxlength="2000" aria-labelledby="kxpSugH"></textarea>' +
     '<p class="kxp-att">This will be attended to by the Publisher • Google Play Console Developer herself.</p>' +
-    '<div class="kxp-yn"><a class="kxp-send" href="#">Send</a></div></div>';
+    '<div class="kxp-yn"><a class="kxp-send" href="#">' + kkey('send', 'Send') + '</a></div></div>';
   var T = o.querySelector('textarea'), S = o.querySelector('.kxp-send'), out = 0, gone = 0;
   function href() {
     var t = String(T.value || '').trim();
     S.setAttribute('href', t ? 'mailto:' + MAILTO + '?subject=' + encodeURIComponent('KORTEX Suggestion · ' + lv) + '&body=' + encodeURIComponent(t + '\n\n— KORTEX · ' + lv) : '#');
     return t;
   }
-  T.addEventListener('input', function () { if (S.classList.contains('kx-done') && String(T.value || '').trim()) { S.classList.remove('kx-done'); S.textContent = 'Send' } href() }); href();
+  T.addEventListener('input', function () { if (S.classList.contains('kx-done') && String(T.value || '').trim()) { S.classList.remove('kx-done'); S.innerHTML = kkey('send', 'Send') } href() }); href();
   S.addEventListener('click', function (e) {
     if (S.classList.contains('kx-done')) { e.preventDefault(); return }
     if (!href()) { e.preventDefault(); try { T.focus() } catch (x) {} return }
