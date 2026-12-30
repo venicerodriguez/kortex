@@ -42,7 +42,157 @@
    
   window.KXROOMIN=function(u,ty){if(!/html/i.test(String(ty||"")))return u;try{var t=new TextDecoder("utf-8").decode(u);return /localStorage|sessionStorage|indexedDB/.test(t)?inject(t):u}catch(e){return u}};
   window.__KXROOM=PRE;
-})(R)})();</script><script>/* KORTEX PLAY: in the Play app nothing about a child is typed or loaded (R174) */(function KXPLAYLOCK(){
+})(R)})();</script><script id="kxguardS">window.KXGUARD={leave:true};
+(function () {
+  'use strict';
+  try { if (window.top !== window && window.top.document) return; } catch (e) {}
+  if (window.kxguardOn) return;
+  window.kxguardOn = true;
+  var WAIT = 700;    // the page comes back this long after all is calm
+  var LOST = 10;     // waits with no word from a plain key: its keyup was lost
+  var MODS = ['meta', 'control', 'shift', 'alt'];
+  var CSS = '@media screen{html.kxblank,html.kxblank *{visibility:hidden!important}}';
+  var on = false, held = {}, timer = 0, silent = 0, seen = null, here = false, sight = 0;
+  function safe(fn) {
+    return function (e) { try { fn(e); } catch (x) {} };
+  }
+  function leave() {
+    var g = window.KXGUARD;
+    return !(g && g.leave === false);
+  }
+  function picking() {
+    var a = document.activeElement;
+    try { while (a && a.tagName === 'IFRAME' && a.contentDocument) a = a.contentDocument.activeElement; } catch (e) {}
+    return !!a && (a.tagName === 'SELECT' || (a.tagName === 'INPUT' && /^(date|time|month|week|datetime-local|file|color)$/.test(a.type)));
+  }
+  function away() { return document.hidden || (!here && !document.hasFocus() && !picking()); }
+  function calm() { return !Object.keys(held).length && !(leave() && away()); }
+  function put() {
+    var s = document.getElementById('kxguard');
+    if (!s) {
+      s = document.createElement('style');
+      s.id = 'kxguard';
+      s.textContent = CSS;
+      (document.head || document.documentElement).appendChild(s);
+    }
+    var c = document.documentElement.classList;
+    if (c.contains('kxblank') !== on) c.toggle('kxblank', on);
+  }
+  function hide() {
+    on = true;
+    put();
+    count();
+  }
+  function count() {
+    clearTimeout(timer);
+    if (!on) return;
+    if (document.hidden || !touch()) sight = 0;
+    else if (++sight >= 3) here = true;
+    var was = calm();
+    timer = setTimeout(safe(function () {
+      if (was && calm()) { on = false; put(); return; }
+      if (++silent >= LOST && !MODS.some(function (m) { return held[m]; })) held = {};
+      count();
+    }), WAIT);
+  }
+  function name(e) {
+    var k = String(e.key || '').toLowerCase(), c = String(e.code || '').toLowerCase();
+    if (k === 'os' || /^(meta|os)(left|right)$/.test(c)) return 'meta';
+    if (k === 'printscreen' || c === 'printscreen') return 'printscreen';
+    return MODS.indexOf(k) < 0 ? c || k : k;
+  }
+  function flags(e) {
+    MODS.forEach(function (m) {
+      if (e[m === 'control' ? 'ctrlKey' : m + 'Key']) held[m] = 1;
+      else delete held[m];
+    });
+  }
+  var down = safe(function (e) {
+    var n = name(e);
+    silent = 0;
+    flags(e);
+    if (!/lock$/.test(n)) held[n] = 1;
+    if (held.meta || held.printscreen || (held.control && held.shift)) hide();
+    else count();
+  });
+  var up = safe(function (e) {
+    var n = name(e);
+    silent = 0;
+    delete held[n];
+    flags(e);
+    if (n === 'meta') held = {};
+    if (n === 'printscreen') { hide(); wipe(); }
+    else count();
+  });
+  var move = safe(function (e) {
+    if (!on || !Object.keys(held).length) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    held = {};
+    count();
+  });
+  var tap = safe(function (e) {
+    if (!e.isTrusted || document.hidden || document.hasFocus()) return;
+    here = true;
+    count();
+  });
+  function touch() {
+    try { return matchMedia('(pointer: coarse) and (hover: none)').matches; } catch (e) { return false; }
+  }
+  function wipe() {
+    try {
+      var p = navigator.clipboard.writeText('');
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+  function look() {
+    here = false;
+    sight = 0;
+    if (away()) {
+      held = {};
+      if (leave()) { hide(); return; }
+    }
+    count();
+  }
+  var turn = safe(function () { setTimeout(safe(look), 0); });
+  function wire(w) {
+    var d = w.document;
+    w.addEventListener('keydown', down, true);
+    w.addEventListener('keyup', up, true);
+    w.addEventListener('pointermove', move, true);
+    w.addEventListener('pointerdown', move, true);
+    w.addEventListener('pointerdown', tap, true);
+    w.addEventListener('blur', turn);
+    w.addEventListener('focus', turn);
+    if (seen) seen.observe(d, { childList: true, subtree: true });
+    find(d);
+  }
+  function find(node) {
+    if (node.tagName === 'IFRAME') hook(node);
+    else if (node.getElementsByTagName) [].forEach.call(node.getElementsByTagName('iframe'), hook);
+  }
+  function hook(f) {
+    try {
+      f.addEventListener('load', loaded);
+      if (f.contentDocument) wire(f.contentWindow);
+    } catch (e) {}
+  }
+  function loaded(e) { hook(e.currentTarget); }
+  try {
+    if (!window.KXGUARD) window.KXGUARD = { leave: true };
+    put();
+    if (window.MutationObserver) {
+      seen = new MutationObserver(safe(function (list) {
+        list.forEach(function (m) {
+          if (m.type === 'attributes') put();
+          else [].forEach.call(m.addedNodes, find);
+        });
+      }));
+      seen.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
+    document.addEventListener('visibilitychange', safe(look));
+    wire(window);
+  } catch (e) {}
+})();</script><script>/* KORTEX PLAY: in the Play app nothing about a child is typed or loaded (R174) */(function KXPLAYLOCK(){
 var W = window, D = document, on = false, SS = null;
 try { SS = W.sessionStorage } catch (e) {}
 function get(k) { try { return SS ? Storage.prototype.getItem.call(SS, k) : null } catch (e) { return null } }
@@ -881,8 +1031,8 @@ function paint(b){var w=word(),k=b.getAttribute("data-k"),sig=w.join("|");if(b.g
   :k==="lib"?'<i aria-hidden="true">'+E(w[0])+'<\/i><b>'+E(w[1])+'<\/b><small>Zoom<\/small>'
   :k==="game"?'<span class="l1"><span class="ic">'+E(w[0])+'<\/span><span class="wd">'+E(w[1])+'<\/span><\/span><small>Zoom<\/small>'
   :E(w[0])+' '+E(w[1])+' <small>Zoom<\/small>'}
-function mount(){if(!document.body)return;var b=document.getElementById("kxzm");if(b){paint(b);return}var a=anchor();if(!a)return;
- var k=kind(a);b=document.createElement("button");b.type="button";b.id="kxzm";b.setAttribute("data-k",k);
+function mount(){if(!document.body)return;var b=document.getElementById("kxzm")||(window.KXFS&&KXFS.on()&&window.KXZMB);if(b){paint(b);return}var a=anchor();if(!a)return;
+ var k=kind(a);b=document.createElement("button");b.type="button";b.id="kxzm";b.setAttribute("data-k",k);window.KXZMB=b;
  b.className=k==="hub"?"pill kxp2":k==="lib"?"nb kxzmn":k==="game"?"kn kxzmk":(a[2]||"");b.setAttribute("data-kxskip","1");paint(b);
  b.onclick=function(ev){ev.stopPropagation();strip(b)};
  if(a[1]==="in")a[0].appendChild(b);else if(a[1]==="before")a[0].parentNode.insertBefore(b,a[0]);else a[0].parentNode.insertBefore(b,a[0].nextSibling);
