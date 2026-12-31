@@ -193,6 +193,45 @@
     document.addEventListener('visibilitychange', safe(look));
     wire(window);
   } catch (e) {}
+})();</script><script id="kxVox">window.KXVI={"b":"/media/voice/","i":["all.json","k4.json"],"v":"eb553e902f"};
+/* KORTEX has one voice, the voice of its films (Blueprint 14.8.7). What a page sends to the device's reading voice in English is said from its recorded lines; a line with no record, a line in Filipino and a mascot's own pitch stay with the device. */
+(function(){var W=window,SS=W.speechSynthesis;if(W.KXVOX||!SS||typeof W.SpeechSynthesisUtterance!=="function")return;
+var C=W.KXVI||{b:"/media/voice/",i:["all.json"],v:""},N={s:SS.speak.bind(SS),c:SS.cancel.bind(SS),p:SS.pause.bind(SS),r:SS.resume.bind(SS)};
+/* a page on her site or on a test machine reads the records beside it; a page of a folder reads them on her site, while there is internet */
+var O=W.origin&&W.origin!=="null"?String(W.origin):"",BASE=/^https?:\/\/(127\.0\.0\.1|localhost|venicerodriguez\.github\.io)(:\d+)?$/.test(O)?O+C.b:"https://venicerodriguez.github.io"+C.b;
+var IX=null,IP=null,PK={},Q=[],cur=null,A=null,off=0,X=W.KXVOX={hit:0,miss:[],last:"",on:true,find:find,nk:nk};
+function flat(s){return String(s==null?"":s).normalize("NFKC").toLowerCase().replace(/[\u2019\u2018]/g,"'").replace(/_+/g," blank ").replace(/[\u2212\u2013\u2796]/g,"-").replace(/\u2795/g,"+").replace(/\u2716/g,"\u00d7").replace(/\u2797/g,"\u00f7").replace(/[\u2190-\u21ff\u2300-\u2bff\ufe0f\u200d\u2060]|[\ud83c-\ud83e][\udc00-\udfff]/g,"").trim().replace(/(^|[.!?]\s+)-(?=\s*(?:[.!?]|$))/g,"$1minus").replace(/(\d),(?=\d{3})/g,"$1").replace(/(\d)\s*-\s*(?=\d)/g,"$1 - ")}
+var TK=/[a-z\u00e0-\u00ff]+(?:'[a-z]+)*|\d+(?::\d\d)?(?:\.\d+)?| - |[+\u00d7\u00f7=<>%\u20b1\/*\u2260]/g;
+function toks(s){var f=flat(s),o=[],m;TK.lastIndex=0;while((m=TK.exec(f)))o.push({t:m[0].trim(),a:m.index,b:m.index+m[0].length});o.forEach(function(x,i){var g=f.slice(x.b,i+1<o.length?o[i+1].a:f.length),n=o[i+1];x.e=i===o.length-1?2:/[.!?\u2026\n]/.test(g)?2:/[,:;()"\u201c\u201d]/.test(g)?1:(n&&/^\d/.test(n.t))||/^hours?$/.test(x.t)||(x.t==="and"&&i&&/^hours?$/.test(o[i-1].t))?3:0});return o}
+function nk(s){return toks(s).map(function(x){return x.t}).join(" ")}
+function h53(k){var a=0xdeadbeef,b=0x41c6ce57,i,c;for(i=0;i<k.length;i++){c=k.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
+function at(k){var h=h53(k),i,r;for(i=0;i<IX.length;i++)if((r=IX[i].l[h]))return[IX[i].p[r[0]],r[1],r[2]];return null}
+/* the whole line first, then its parts at its own stops: the fewest records that say every word of it, or none */
+function find(s){if(!IX)return null;var o=toks(s),n=o.length,B=[0],P=[null],i,j,k,r;if(!n||n>420)return null;for(i=0;i<n;i++){if(B[i]===undefined)continue;k="";for(j=i;j<n&&j<i+70;j++){k+=(j>i?" ":"")+o[j].t;if(!o[j].e)continue;if(B[j+1]!==undefined&&B[j+1]<=B[i]+1)continue;r=at(k);if(r){B[j+1]=B[i]+1;P[j+1]=[i,r,o[j].e]}}}
+ if(B[n]===undefined)return null;var L=[];for(i=n;i>0;i=P[i][0])L.unshift([P[i][1],P[i][2]]);return L}
+function get(u,t){return new Promise(function(y,n){var c=setTimeout(function(){n(new Error("slow"))},7000);fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return t==="json"?r.json():r.arrayBuffer()}).then(function(x){clearTimeout(c);y(x)},function(e){clearTimeout(c);n(e)})})}
+function index(){return IP||(IP=Promise.all(C.i.map(function(f){return get(BASE+f+(C.v?"?v="+C.v:""),"json")})).then(function(a){IX=a;return a},function(e){IP=null;off=Date.now()+60000;throw e}))}
+function pack(f){return PK[f]||(PK[f]=get(BASE+f+(C.v?"?v="+C.v:"")).catch(function(e){delete PK[f];off=Date.now()+60000;throw e}))}
+function mine(u){var l=String(u.lang||"").toLowerCase(),p=u.pitch;return X.on&&Date.now()>off&&(l===""||/^en/.test(l))&&!(p<.85||p>1.2)&&/[a-z0-9]/i.test(u.text||"")}
+function ev(u,t){try{u.dispatchEvent(new Event(t))}catch(e){try{if(typeof u["on"+t]==="function")u["on"+t]({type:t,utterance:u})}catch(x){}}}
+function next(){cur=null;if(Q.length)run(Q.shift())}
+function device(j){j.dev=1;var d=0,f=function(){if(d)return;d=1;j.u.removeEventListener("end",f);j.u.removeEventListener("error",f);if(cur===j)next()};j.u.addEventListener("end",f);j.u.addEventListener("error",f);try{N.s(j.u)}catch(e){f()}}
+function run(j){cur=j;if(!mine(j.u))return device(j);index().then(function(){if(cur!==j)return;var L=find(j.u.text);if(!L){X.miss.push(String(j.u.text).slice(0,400));if(X.miss.length>400)X.miss.shift();return device(j)}
+  var F={};L.forEach(function(x){F[x[0][0]]=1});return Promise.all(Object.keys(F).map(function(f){return pack(f).then(function(b){F[f]=b})})).then(function(){if(cur!==j)return;play(j,L,F)})}).catch(function(){if(cur===j&&!j.dev)device(j)})}
+function play(j,L,F){var Z=IX[0].z,z=Z&&PK[IX[0].p[Z[0]]],go=function(sil){if(cur!==j)return;var b=[];L.forEach(function(x,i){var r=x[0];b.push(new Uint8Array(F[r[0]],r[1],r[2]));if(sil&&i<L.length-1)b.push(sil.subarray(0,96*(x[1]===2?(r[2]<2600?7:11):x[1]===1?4:1)))});
+  var url=URL.createObjectURL(new Blob(b,{type:"audio/mpeg"})),a=A||(A=new Audio()),d=0,end=function(t){if(d)return;d=1;a.onended=a.onerror=a.onplaying=null;setTimeout(function(){URL.revokeObjectURL(url)},500);j.stop=null;ev(j.u,t);if(cur===j)next()};
+  j.stop=function(){try{a.pause()}catch(e){}end("error")};a.onended=function(){end("end")};a.onerror=function(){if(d)return;d=1;j.stop=null;if(cur===j)device(j)};a.onplaying=function(){a.onplaying=null;ev(j.u,"start")};
+  a.src=url;a.volume=j.u.volume>=0&&j.u.volume<=1?j.u.volume:1;try{a.preservesPitch=true}catch(e){}a.playbackRate=Math.max(.8,Math.min(1.15,(j.u.rate||1)<.82?.88:1));X.hit++;X.last=String(j.u.text).slice(0,400);X.parts=L.length;
+  var p=a.play();if(p&&p.catch)p.catch(function(){if(d||cur!==j)return;d=1;j.stop=null;a.onended=a.onerror=null;device(j)})};
+ if(!Z)return go(null);pack(IX[0].p[Z[0]]).then(function(b){go(new Uint8Array(b,Z[1],Z[2]))},function(){go(null)})}
+SS.speak=function(u){var j={u:u};if(cur||Q.length)Q.push(j);else run(j)};
+SS.cancel=function(){var q=Q,c=cur;Q=[];cur=null;if(c&&c.stop)c.stop();try{N.c()}catch(e){}q.forEach(function(j){ev(j.u,"error")})};
+SS.pause=function(){if(cur&&cur.stop&&A)try{A.pause()}catch(e){}N.p()};SS.resume=function(){if(cur&&cur.stop&&A)try{A.play()}catch(e){}N.r()};
+[["speaking",function(){return!!cur}],["pending",function(){return Q.length>0}]].forEach(function(x){try{var g=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(SS),x[0]);Object.defineProperty(SS,x[0],{configurable:true,get:function(){return x[1]()||!!(g&&g.get&&g.get.call(SS))}})}catch(e){}});
+/* an iPhone or an iPad lets a page sound only from a tap: the first tap opens the player */
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)["touchend","click"].forEach(function(t){W.addEventListener(t,function g(){W.removeEventListener(t,g,true);if(A||cur)return;try{var a=new Audio("data:audio/mpeg;base64,//NExAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"),p=a.play();A=a;if(p&&p.catch)p.catch(function(){if(A===a)A=null})}catch(e){}},true)});
+/* the list of the lines comes at the first touch, so the first line does not wait for it */
+["pointerdown","keydown"].forEach(function(t){W.addEventListener(t,function f(){W.removeEventListener(t,f,true);if(Date.now()>off)index().catch(function(){})},true)});
 })();</script><script>/* KORTEX PLAY: in the Play app nothing about a child is typed or loaded (R174) */(function KXPLAYLOCK(){
 var W = window, D = document, on = false, SS = null;
 try { SS = W.sessionStorage } catch (e) {}
@@ -3414,7 +3453,7 @@ function langKey(){return key("l2lang",en()?A.LANG.e:A.LANG.f,"Language")}
 function langTap(){try{if(W.KXLANG)KXLANG.flip()}catch(e){}}
 function still(){try{return !!(W.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}catch(e){return false}}
 function hush(){try{if(W.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
-function say(t,end){if(mute()||!W.speechSynthesis||typeof SpeechSynthesisUtterance!=="function")return false;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.95;try{if(W.KXTH&&KXTH.kidVoice)KXTH.kidVoice(u)}catch(e){}u.onend=function(){if(end)end()};speechSynthesis.speak(u);return true}catch(e){return false}}
+function say(t,end){if(mute()||!W.speechSynthesis||typeof SpeechSynthesisUtterance!=="function")return false;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.95;u.onend=function(){if(end)end()};speechSynthesis.speak(u);return true}catch(e){return false}}
 function img(src,cls){return'<img class="'+cls+'" src="'+src+'" alt="" draggable="false">'}
 var KS=' data-kxskip="1" data-kxlskip="1" data-kxmkeep="1"';
 function key(cls,logo,word,after){return'<button type="button" class="k2k '+cls+'"'+KS+'>'+(after?'':img(logo,"kyi"))+'<span>'+esc(word)+'</span>'+(after?img(logo,"k2K"):'')+'</button>'}
