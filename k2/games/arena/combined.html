@@ -164,7 +164,7 @@ K.wear=function(){[].forEach.call(document.querySelectorAll("[data-kxpk]"),funct
     document.addEventListener('visibilitychange', safe(look));
     wire(window);
   } catch (e) {}
-})();</script><script id="kxVox">window.KXVI={"b":"/media/voice/","i":["all.json","k2.json"],"v":"eb553e902f"};
+})();</script><script id="kxVox">window.KXVI={"b":"/media/voice/","i":["all.json","k2.json"],"v":"a1133c718a"};
 /* KORTEX has one voice, the voice of its films (Blueprint 14.8.7). What a page sends to the device's reading voice in English is said from its recorded lines; a line with no record, a line in Filipino and a mascot's own pitch stay with the device. */
 (function(){var W=window,SS=W.speechSynthesis;if(W.KXVOX||!SS||typeof W.SpeechSynthesisUtterance!=="function")return;
 var C=W.KXVI||{b:"/media/voice/",i:["all.json"],v:""},N={s:SS.speak.bind(SS),c:SS.cancel.bind(SS),p:SS.pause.bind(SS),r:SS.resume.bind(SS)};
@@ -372,7 +372,7 @@ function lines(x,n){var m=[.2,.42,.75];try{m=KXANS.lines(D)}catch(e){}for(var i=
 function write(){var R0=T.right||T.ch[T.a]||[""],n=Math.max(PR,Math.min(18,Math.ceil(norm(R0[L_()]||R0[0]).length/PR)*PR)),v=pane("Write",'<div class="kxq-bx"></div><div class="kxq-j"></div><div class="kxq-u">'+key("shut","back","Back")+key("more","type","One More Line")+key("wipe","erase","Erase")+key("wrok","yes","Check")+"</div>","write");pad={k:"w",el:v,r:[],ch:{}};for(var i=0;i<n/PR;i++)line();shown()}
 function line(){if(pad.r.length>=5)return;var c=D.createElement("canvas"),I=D.createElement("canvas");c.width=I.width=BX*PR;c.height=I.height=BY;c.className="kxq-s";pad.el.querySelector(".kxq-bx").appendChild(c);var r=pad.r.length,x=c.getContext("2d"),y=I.getContext("2d",{willReadFrequently:true}),dn=0,tm=0,at=function(e){var b=c.getBoundingClientRect();return[(e.clientX-b.left)*c.width/b.width,(e.clientY-b.top)*c.height/b.height]};pad.r.push([c,I]);lines(x,PR);
  [x,y].forEach(function(g){g.lineCap=g.lineJoin="round"});var seg=function(a,b){[x,y].forEach(function(g){g.setLineDash([]);g.strokeStyle=N;g.lineWidth=4;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0]+.01,b[1]+.01);g.stroke()})},p=null;
- c.addEventListener("pointerdown",function(e){e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(z){}dn=1;clearTimeout(tm);p=at(e);seg(p,p)});c.addEventListener("pointermove",function(e){if(!dn)return;e.preventDefault();var q=at(e);seg(p,q);p=q});
+ c.addEventListener("touchstart",function(e){e.preventDefault()},{passive:false});c.addEventListener("pointerdown",function(e){e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(z){}dn=1;clearTimeout(tm);p=at(e);seg(p,p)});c.addEventListener("pointermove",function(e){if(!dn)return;e.preventDefault();var q=at(e);seg(p,q);p=q});
  var up=function(){if(!dn)return;dn=0;clearTimeout(tm);tm=setTimeout(function(){if(pad){see(r);shown()}},550)};c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up)}
 function see(r){var I=pad.r[r][1];for(var i=0;i<PR;i++){var s=D.createElement("canvas");s.width=36;s.height=48;var g=s.getContext("2d");g.drawImage(I,i*BX,0,BX,BY,0,0,36,48);var c="";try{c=KXANS.read(s)}catch(e){}pad.ch[r*PR+i]=c||""}}
 function read(){var o="",m=pad.r.length*PR,l=-1;for(var i=0;i<m;i++)if(pad.ch[i])l=i;for(i=0;i<=l;i++)o+=pad.ch[i]||" ";return norm(o)}
@@ -848,11 +848,11 @@ D.addEventListener('click', function (e) {
   var t = e.target; if (!t || !t.closest) return;
   if (t.closest('a[download],a[href^="blob:"],a[href^="data:"],#kxsv [data-f]')) return block(e, FNOTE);
 }, true);
-var LOCKT = {tWs: 1, tPx: 1, tQa2: 1, tPc: 1, tCq: 1, tPt: 1, tJy: 1, tGoal: 1, tLead: 1, tSg: 1, tGx: 1, tSfx: 1, tTct: 1, tBf: 1, tPf: 1, tPr: 1, tSy: 1,
+var LOCKT = {tWs: 1, tPx: 1, tQa2: 1, tPc: 1, tCq: 1, tPt: 1, tJy: 1, tGoal: 1, tLead: 1, tSg: 1, tGx: 1, tSfx: 1, tTct: 1, tSf8: 1, tPf: 1, tPr: 1, tSy: 1,
              tCl: 1, tAvt: 1, tCur: 1, tCp: 1, tBn: 1, tTg: 1, tBkP: 1, tBin: 1, tTc: 1, tRz: 1, tCLb: 1, tRF: 1, cqEd: 1,
              tQR: 1,
              msnWs: 1, msnAs: 1, ftCQ: 1, cSY: 1};
-var SHEETX = /Worksheets|Answer Sheets|Snap & Score|Question Nebula|Print Center|Calibrated Quiz Questions|Class Points|My (?:Grade \d+|Kinder\w*) Journey|Learner Goals|Leaderboard and Rewards|Signature Pad|E-Class Record|Records Bay|Summit Ledger|Form Foundry|Portfolio Pack|School and Teacher Profile|Vector State|School Year and Calendar|Entangled Pairs|Masterlist|Avatars|Subjects and Terms|Orbit Clock|Class Program|Spectrum Render|Customize Banner|Teacher Greeting|Teleport Drive|Backup and Restore|Event Horizon|Recycle Bin|Technical Certification|Class Link|Share KORTEX|^\s*\uD83D\uDCC5\s*SY\s*20/i;
+var SHEETX = /Worksheets|Answer Sheets|Snap & Score|Question Nebula|Print Center|Calibrated Quiz Questions|Class Points|My (?:Grade \d+|Kinder\w*) Journey|Learner Goals|Leaderboard and Rewards|Signature Pad|E-Class Record|Records Bay|Summit Ledger|Gravity Check|Portfolio Pack|School and Teacher Profile|Vector State|School Year and Calendar|Entangled Pairs|Masterlist|Avatars|Subjects and Terms|Orbit Clock|Class Program|Spectrum Render|Customize Banner|Teacher Greeting|Teleport Drive|Backup and Restore|Event Horizon|Recycle Bin|Technical Certification|Class Link|Share KORTEX|^\s*\uD83D\uDCC5\s*SY\s*20/i;
 W.KXPLAYLK = function (t) { return SHEETX.test(String(t || '').replace(/\s+/g, ' ')) };
 function sheets() {
   var o = D.getElementById('ov'); if (!o || !o.firstChild) return;
